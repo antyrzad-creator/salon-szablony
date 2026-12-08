@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szablony salonu</title>
+<meta name="claude:search" content="Próbnik wyglądu strony salonu beauty na czarnym matowym tle. Można przełączać kolor metalu, kształt przycisków, czcionkę i ekran: czat, usługi, panel właściciela. Dane są przykładowe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Italiana&family=Jost:wght@300;400;500;600&family=Inter:wght@400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0e;--card:#151517;--text:#f1eee8;--muted:#97938c;--head:'Lora',serif;--body:'Inter',sans-serif;--r:999px}
+body{background:var(--bg);color:var(--text);font:15px/1.45 var(--body)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:280px}
+header{text-align:center;padding:26px 20px 16px;border-bottom:1px solid var(--line)}
+.mono{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;padding:2px;background:var(--metal)}
+.mono b{display:flex;width:100%;height:100%;border-radius:50%;background:var(--bg);align-items:center;justify-content:center;font:20px var(--head);color:var(--accent)}
+h1{font:400 32px/1.2 var(--head);color:var(--accent)}
+.sub{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+main{padding:18px}
+.view{display:none;flex-direction:column;gap:11px}
+.view.on{display:flex}
+.m{max-width:84%;padding:12px 15px;border-radius:18px;background:var(--card);border:1px solid #29292c}
+.me{align-self:flex-end;border-color:var(--line);color:var(--accent)}
+.slots{display:flex;gap:8px}
+.slot{flex:1;text-align:center;padding:11px 0;border:1px solid var(--line);border-radius:var(--r)}
+.slot.sel{background:var(--metal);color:#12100a;border-color:transparent;font-weight:700}
+.card{border:1px solid var(--line);border-radius:min(var(--r),18px);padding:15px 16px;background:var(--card)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h3{font:500 19px var(--head)}
+.price{font:22px var(--head);color:var(--accent)}
+.small{color:var(--muted);font-size:13px}
+.btn{margin-top:14px;display:block;width:100%;border:0;border-radius:var(--r);background:var(--metal);color:#12100a;padding:16px;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.5)}
+[data-shape=outline] .btn,[data-shape=outline] .slot.sel{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+[data-shape=double] .btn{outline:2px solid var(--bg);outline-offset:-6px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:8px}
+.stat{flex:1;text-align:center;border:1px solid var(--line);border-radius:min(var(--r),16px);padding:12px 4px}
+.stat b{display:block;font:30px var(--head);color:var(--accent)}
+.day{margin-top:8px;font:18px var(--head);color:var(--accent)}
+.visit{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #26262a}
+.visit time{width:48px;font-weight:700}
+#app.profile header{display:none}
+#app.profile main{padding:0}
+.cover{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:112px;gap:2px}
+.tile{position:relative;background:linear-gradient(150deg,#2a2a2e,#141416);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#6f6c68;font-size:12px;cursor:pointer}
+.tile input,.logo input{display:none}
+.sheet{position:relative;margin-top:-22px;border-radius:24px 24px 0 0;background:var(--bg);text-align:center;padding:0 18px 4px;border-top:1px solid var(--line)}
+.logo{display:block;width:132px;height:132px;margin:-72px auto 12px;padding:3px;border-radius:min(var(--r),26px);background:var(--metal);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.logo i{display:flex;width:100%;height:100%;border-radius:min(var(--r),23px);background:var(--bg) center/cover;align-items:center;justify-content:center;flex-direction:column;font:normal 40px var(--head);color:var(--accent)}
+.logo small{font:11px var(--body);color:var(--muted)}
+.two{display:flex;gap:10px}
+.two .btn{flex:1}
+.two .ghost.btn{background:var(--card);color:var(--accent);border:1px solid var(--line);box-shadow:none;outline:0}
+.title{text-align:left;font:19px var(--head);margin:22px 0 10px}
+.strip{display:flex;gap:10px;overflow-x:auto;text-align:left}
+.strip .card{flex:0 0 158px}
+.tabs{display:flex;justify-content:space-around;margin-top:20px;border-top:1px solid var(--line);padding:10px 0}
+.tabs button{background:none;border:0;color:var(--muted);font:11px var(--body);display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs button:first-child{color:var(--accent)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#toggle{position:fixed;right:10px;top:10px;z-index:3;border:1px solid #555;background:rgba(20,20,22,.85);color:#fff;border-radius:8px;padding:8px 11px;font:13px system-ui}
+#panel.shut{display:none}
+#panel{position:fixed;left:0;right:0;bottom:0;background:#1d1d20;border-top:1px solid #3a3a3f;padding:10px 0 12px;font:13px/1.3 system-ui,sans-serif}
+.opts{display:flex;gap:7px;overflow-x:auto;padding:4px 12px;align-items:center;max-width:430px;margin:0 auto}
+.opts span{flex:0 0 62px;color:#9b9ba3}
+.opts button{flex:0 0 auto;border:1px solid #46464d;background:transparent;color:#eee;border-radius:8px;padding:9px 12px;font:inherit}
+.opts button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#code{text-align:center;color:#fff;padding-top:7px;font-weight:600}
+</style>
+<div id="app">
+<header><div class="mono"><b>BV</b></div><h1>Bella Vista</h1><div class="sub">Beauty salon · przykładowe dane</div></header>
+<main>
+<section class="view on" id="v-home"><div class="cover"><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label><label class="tile">+ zdjęcie<input type="file" accept="image/*"></label></div><div class="sheet"><label class="logo"><i id="logo">BV<small>+ logo</small></i><input type="file" accept="image/*"></label><h1>Bella Vista</h1><div class="sub">Beauty salon · przykładowe dane</div><div class="two"><button class="btn" data-go="2">Book now</button><button class="btn ghost" data-go="1">Ask us</button></div><div class="title">Popular services</div><div class="strip"><div class="card"><h3>Gel Manicure</h3><div class="small">60 min</div><div class="price">£35</div></div><div class="card"><h3>Pedicure Spa</h3><div class="small">75 min</div><div class="price">£45</div></div><div class="card"><h3>Lashes</h3><div class="small">90 min</div><div class="price">£55</div></div></div></div><nav class="tabs"><button data-go="0"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="2"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Services</button><button data-go="1"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="3"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Bookings</button></nav></section>
+<section class="view" id="v-chat">
+<div class="m">Hi, I'm the salon's assistant. Tell me when you'd like to come in.</div>
+<div class="m me">Gel manicure on Friday after 4?</div>
+<div class="m">Of course. These are free on Friday:</div>
+<div class="slots"><div class="slot">16:00</div><div class="slot sel">16:30</div><div class="slot">17:00</div></div>
+<div class="card"><div class="row"><h3>Gel Polish Manicure</h3><div class="price">£35</div></div><div class="small">Friday 11 December · 16:30 · 60 min</div><button class="btn">Confirm booking</button></div>
+</section>
+<section class="view" id="v-menu">
+<div class="item"><div><h3>Classic Manicure</h3><div class="small">45 min</div></div><div class="price">£25</div></div>
+<div class="item"><div><h3>Gel Polish Manicure</h3><div class="small">60 min</div></div><div class="price">£35</div></div>
+<div class="item"><div><h3>Pedicure Spa</h3><div class="small">75 min</div></div><div class="price">£45</div></div>
+<div class="item"><div><h3>Eyelash Extensions</h3><div class="small">90 min</div></div><div class="price">£55</div></div>
+<button class="btn">Choose a time</button>
+</section>
+<section class="view" id="v-owner">
+<div class="stats"><div class="stat"><b>3</b><span class="small">Today</span></div><div class="stat"><b>14</b><span class="small">7 days</span></div><div class="stat"><b>22</b><span class="small">Upcoming</span></div></div>
+<div class="day">Friday 11 December</div>
+<div class="visit"><time>10:00</time><div>Classic Manicure<div class="small">Therapist 1 · confirmed</div></div></div>
+<div class="visit"><time>12:00</time><div>Pedicure Spa<div class="small">Therapist 2 · confirmed</div></div></div>
+<div class="visit"><time>16:30</time><div>Gel Polish Manicure<div class="small">Therapist 1 · confirmed</div></div></div>
+<button class="btn">Refresh</button>
+</section>
+</main>
+</div>
+<button id="toggle">Ukryj opcje</button>
+<div id="panel"><div id="rows"></div><div id="code"></div></div>
+<script>
+const metal=(a,b,c,d)=>`linear-gradient(135deg,${a} 0%,${b} 20%,${c} 34%,${b} 50%,${a} 64%,${c} 82%,${b} 100%)`;
+const groups=[
+ ['screen','Ekran',[['Profil','home'],['Czat','chat'],['Usługi','menu'],['Panel','owner']]],
+ ['color','Metal',[
+  ['Złoto',[metal('#8f6a24','#d4ad55','#fff0bd'),'#e2c070']],
+  ['Szampan',[metal('#8d7a5a','#cdb995','#f7ecd6'),'#dccaa6']],
+  ['Antyczne',[metal('#5e4a22','#9c7e3c','#d9bf7a'),'#bd9c55']],
+  ['Różowe',[metal('#8a5348','#c98f80','#f6d3c8'),'#dca595']],
+  ['Aluminium',[metal('#7b8086','#bfc4ca','#ffffff'),'#d5d9de']],
+  ['Tytan',[metal('#4c5056','#80868e','#c4c9d0'),'#aab0b8']]]],
+ ['shape','Przycisk',[['Pigułka',['999px','']],['Miękki',['14px','']],['Ostry',['2px','']],['Sama ramka',['999px','outline']],['Podwójny',['16px','double']]]],
+ ['font','Czcionka',[
+  ['Klasyczna',["'Lora',serif","'Inter',sans-serif"]],
+  ['Luksusowa',["'Cormorant Garamond',serif","'Jost',sans-serif"]],
+  ['Modowa',["'Italiana',serif","'Jost',sans-serif"]],
+  ['Nowoczesna',["'Jost',sans-serif","'Jost',sans-serif"]]]]
+];
+const pick={screen:0,color:0,shape:0,font:0};
+try{Object.assign(pick,JSON.parse(localStorage.getItem('wyglad2')||'{}'))}catch(e){}
+const root=document.documentElement.style;
+function apply(){
+ const val=k=>groups.find(g=>g[0]===k)[2][pick[k]];
+ const [m,a]=val('color')[1];
+ root.setProperty('--metal',m);root.setProperty('--accent',a);root.setProperty('--line',a+'55');
+ const [r,s]=val('shape')[1];
+ root.setProperty('--r',r);document.body.dataset.shape=s;
+ const [h,b]=val('font')[1];
+ root.setProperty('--head',h);root.setProperty('--body',b);
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+val('screen')[1]));
+ document.getElementById('app').classList.toggle('profile',val('screen')[1]==='home');
+ document.querySelectorAll('#rows button').forEach(x=>x.setAttribute('aria-pressed',pick[x.dataset.k]==x.dataset.i));
+ document.getElementById('code').textContent='Twój wybór: '+['color','shape','font'].map(k=>val(k)[0]).join(' · ');
+ try{localStorage.setItem('wyglad2',JSON.stringify(pick))}catch(e){}
+}
+for(const [key,label,list] of groups){
+ const row=document.createElement('div');row.className='opts';
+ row.innerHTML=`<span>${label}</span>`;
+ list.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o[0];b.dataset.k=key;b.dataset.i=i;b.onclick=()=>{pick[key]=i;apply()};row.appendChild(b)});
+ document.getElementById('rows').appendChild(row);
+}
+apply();
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{pick.screen=+b.dataset.go;apply();scrollTo(0,0)});
+document.querySelectorAll('.tile input,.logo input').forEach(inp=>inp.onchange=()=>{
+ const f=inp.files[0];if(!f)return;
+ const box=inp.closest('.tile')||document.getElementById('logo');
+ box.style.backgroundImage=`url(${URL.createObjectURL(f)})`;
+ [...box.childNodes].forEach(n=>{if(n!==inp)n.remove()});
+});
+const t=document.getElementById('toggle');
+t.onclick=()=>{const shut=document.getElementById('panel').classList.toggle('shut');t.textContent=shut?'Pokaż opcje':'Ukryj opcje'};
+</script>
+</body>
+</html>
